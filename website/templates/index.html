@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>SymptomSense AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="logo-box nav-logo">S+</div>
+      <div>
+        <h2>SymptomSense AI</h2>
+        <p>Smart Symptom Analysis</p>
+      </div>
+    </div>
+
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#model">Model</a>
+      <a href="/prediction" class="nav-btn">Start</a>
+    </div>
+  </nav>
+
+  <section id="home" class="hero-section">
+    <div class="hero-content">
+      <h1>AI-Powered Symptom Assessment</h1>
+      <p>
+        SymptomSense AI helps users select symptoms in a structured way and predicts
+        possible diseases using a trained machine learning model.
+      </p>
+
+      <a href="/prediction" class="primary-btn">Start Assessment</a>
+    </div>
+
+    <div class="hero-card">
+      <h2>Project Highlights</h2>
+      <p>131 Symptoms Analyzed</p>
+      <p>41 Diseases Covered</p>
+      <p>Machine Learning Based</p>
+      <p>Flask Web Application</p>
+    </div>
+  </section>
+
+  <section id="about" class="info-section">
+    <h2>About SymptomSense AI</h2>
+    <p>
+      SymptomSense AI is a healthcare-oriented machine learning project that analyzes
+      selected symptoms and provides possible disease predictions. It is designed as
+      an educational project to demonstrate data curation, model training, Flask
+      integration, and interactive web development.
+    </p>
+  </section>
+
+  <section id="features" class="info-section">
+    <h2>Features</h2>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>Body Region Selection</h3>
+        <p>Select symptoms through Head & Neck, Chest & Abdomen, and Limbs & General Body sections.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>ML Prediction</h3>
+        <p>Uses a trained Random Forest model to predict possible diseases based on symptom patterns.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>Smart Validation</h3>
+        <p>Detects conflicting symptoms and asks users to select more symptoms when information is insufficient.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>Healthcare Disclaimer</h3>
+        <p>Clearly informs users that results are not confirmed medical diagnoses.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="model" class="info-section">
+    <h2>Model Used</h2>
+    <p>
+      The system uses a Random Forest Classifier trained on a curated disease-symptom
+      dataset. The original symptom columns were converted into binary features where
+      1 means symptom present and 0 means symptom absent.
+    </p>
+
+    <div class="model-box">
+      <p><strong>Algorithm:</strong> Random Forest Classifier</p>
+      <p><strong>Input:</strong> Selected symptoms as binary features</p>
+      <p><strong>Output:</strong> Top possible diseases</p>
+      <p><strong>Backend:</strong> Flask + Scikit-learn</p>
+    </div>
+  </section>
+
+  <section class="info-section disclaimer-section">
+    <h2>Important Notice</h2>
+    <p>
+      This project is for educational and informational purposes only. It should not
+      be used as a substitute for professional medical diagnosis, treatment, or advice.
+      If symptoms are severe, unusual, or continuing, consult a qualified healthcare professional.
+    </p>
+  </section>
+
+</body>
+
+</html>

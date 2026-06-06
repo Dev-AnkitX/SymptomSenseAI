@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Symptom Assessment</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+  <header class="app-header">
+    <div class="logo-box small-logo">S+</div>
+    <div>
+      <h2>SymptomSense AI</h2>
+      <p>Smart Symptom Analysis</p>
+    </div>
+  </header>
+
+  <main class="assessment-page">
+
+    <section class="body-overview-card">
+      <h2>Human Body Overview</h2>
+
+      <div class="body-area">
+        <img src="{{ url_for('static', filename='images/human-body.png') }}" class="real-human-img" alt="Human Body">
+
+        <div class="body-hotspot hotspot-head" onclick="showParts('head')">
+          <div class="hotspot-label">Head & Neck</div>
+        </div>
+
+        <div class="body-hotspot hotspot-trunk" onclick="showParts('trunk')">
+          <div class="hotspot-label">Chest & Abdomen</div>
+        </div>
+
+        <div class="body-hotspot hotspot-body" onclick="showParts('body')">
+          <div class="hotspot-label">Limbs & General Body</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="assessment-card">
+      <h1>Symptom Assessment</h1>
+      <p class="sub-text">Select a body region to view related parts and symptoms.</p>
+
+      <button class="region-card" onclick="showParts('head')">
+        <div class="region-icon">👤</div>
+        <div>
+          <h3>Head & Neck Region</h3>
+          <p>Head, Eyes, Nose, Throat, Neck</p>
+        </div>
+        <span>›</span>
+      </button>
+
+      <button class="region-card" onclick="showParts('trunk')">
+        <div class="region-icon">🫁</div>
+        <div>
+          <h3>Chest & Abdomen Region</h3>
+          <p>Chest, Stomach, Abdomen, Urinary, Bowel</p>
+        </div>
+        <span>›</span>
+      </button>
+
+      <button class="region-card" onclick="showParts('body')">
+        <div class="region-icon">🦵</div>
+        <div>
+          <h3>Limbs & General Body Region</h3>
+          <p>Skin, Joints, Back, General, Mental</p>
+        </div>
+        <span>›</span>
+      </button>
+
+      <div id="bodyPartsBox" class="hidden-box">
+        <h2>Choose Body Part</h2>
+        <div id="bodyParts" class="parts-grid"></div>
+      </div>
+
+      <div class="selected-box">
+        <h2>Selected Symptoms</h2>
+
+        <div id="symptomCounter" class="symptom-counter warning-counter">
+          ⚠ Select at least 4 symptoms for prediction (0/4)
+        </div>
+
+        <div id="selectedSymptoms" class="selected-placeholder">
+          No symptoms selected yet
+        </div>
+      </div>
+
+      <button class="predict-btn" onclick="openConsentModal()">🩺 Review & Predict</button>
+    </section>
+
+  </main>
+
+  <div id="symptomModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeSymptomModal()">&times;</span>
+      <h2 id="modalTitle">Select Symptoms</h2>
+      <div id="symptomList"></div>
+      <button class="predict-btn" onclick="closeSymptomModal()">Done</button>
+    </div>
+  </div>
+
+  <div id="consentModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeConsentModal()">&times;</span>
+      <h2>Confirm Symptoms</h2>
+      <p>Please confirm that the selected symptoms describe your current condition.</p>
+
+      <div id="confirmSymptoms"></div>
+
+      <label class="consent-check">
+        <input type="checkbox" id="consentBox">
+        I confirm my selected symptoms.
+      </label>
+
+      <button class="predict-btn" onclick="submitPrediction()">Predict Disease</button>
+    </div>
+  </div>
+
+  <div id="resultModal" class="modal">
+    <div class="modal-content result-modal-content">
+      <span class="close-btn" onclick="closeResultModal()">&times;</span>
+
+      <h2 id="resultTitle">Prediction Result</h2>
+
+      <div id="resultContent"></div>
+
+      <div class="result-actions">
+        <a href="/" class="home-btn">Home</a>
+        <button class="primary-btn" onclick="closeResultModal()">Back to Prediction</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
